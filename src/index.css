@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-arabic: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-quran: 'Amiri', 'Traditional Arabic', serif;
+}
+
+body {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-quran {
+  font-family: var(--font-quran);
+}
+
+/* Custom Tajweed Styling */
+.tajweed-text tajweed[class*="ham_wasl"],
+.tajweed-text tajweed[class*="laam_shamsiyah"],
+.tajweed-text tajweed[class*="silent"] {
+  color: #94a3b8;
+  opacity: 0.75;
+}
+
+.tajweed-text tajweed[class*="madda_necessary"],
+.tajweed-text tajweed[class*="madda_obligatory"] {
+  color: #dc2626; /* Red 6 Harakat */
+  font-weight: 600;
+}
+
+.tajweed-text tajweed[class*="madda_permissible"] {
+  color: #ea580c; /* Orange 4-5 Harakat */
+}
+
+.tajweed-text tajweed[class*="madda_normal"] {
+  color: #d97706; /* Amber 2 Harakat */
+}
+
+.tajweed-text tajweed[class*="ghunnah"],
+.tajweed-text tajweed[class*="ikhfa"] {
+  color: #16a34a; /* Green Ghunnah / Ikhfa */
+  font-weight: 500;
+}
+
+.tajweed-text tajweed[class*="idgham"] {
+  color: #0d9488; /* Teal Idgham */
+}
+
+.tajweed-text tajweed[class*="iqlab"] {
+  color: #2563eb; /* Blue Iqlab */
+  font-weight: 500;
+}
+
+.tajweed-text tajweed[class*="qalqalah"] {
+  color: #0284c7; /* Sky Blue Qalqalah */
+  font-weight: 600;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
